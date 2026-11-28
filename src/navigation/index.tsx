@@ -95,7 +95,7 @@ const QuranList = () => {
 
 type Par = 'Welcome' | 'Home';
 const Navigation = () => {
-  const [initialRoute, setInitialRoute] = useState(null);
+  const [initialRoute, setInitialRoute] = useState<'Home' | 'Welcome' | null>(null);
   
 
   useEffect(() => {
@@ -152,7 +152,6 @@ const Navigation = () => {
               })} />
             <RootStack.Screen name="Setting" component={Setting} options={{
               title: 'Settings',
-              name: 'Settings',
               headerStyle: StyleObj.header,
               headerTintColor: '#fff',
             }}/>

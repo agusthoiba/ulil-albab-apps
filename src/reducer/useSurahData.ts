@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import Surah  from '../rest/Surah.rest';
 import { SurahResp } from '../models/Quran';
+import { API_URL } from '../config';
 
 export const useSurahData = () => {
-  const surahObj = new Surah(process.env.EXPO_PUBLIC_API_URL)
+  const surahObj = new Surah(API_URL)
 
   const [surahs, setSurahs] = useState<SurahResp[]>([]);
   const [loading, setLoading] = useState(true);

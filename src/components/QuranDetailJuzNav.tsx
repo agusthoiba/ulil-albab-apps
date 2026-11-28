@@ -15,7 +15,7 @@ type ItemProps = {
   index: number
 }
 
-const getNavItemLayout = (data, index) => {
+const getNavItemLayout = (data: ArrayLike<Juz> | null | undefined, index: number) => {
   const result = { 
     length: ITEM_WIDTH,
     offset: ITEM_WIDTH * index,
@@ -26,13 +26,13 @@ const getNavItemLayout = (data, index) => {
 };
 
 export const QuranTabJuzDetail = (props: QuranDetailJuzScreenProps) => {
-  const flatListRef = useRef(null);
+  const flatListRef = useRef<FlatList<Juz>>(null);
   let juzIdSelected = Number(props.route.params.juzId);
 
   const { navigation } = props;
   const [currentIndex, setCurrentIndex] = useState(juzIdSelected - 1);
   const [currentPosition, setCurrentPosition] = useState(0);
-  const juzDetail: Juz = DATA_JUZ.find((juz) => juz.id === juzIdSelected);
+  const juzDetail: Juz = DATA_JUZ.find((juz) => juz.id === juzIdSelected)!;
   
   const scrollToIndex = (index: number) => {
     if (flatListRef.current) {

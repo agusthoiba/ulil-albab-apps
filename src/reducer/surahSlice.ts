@@ -2,11 +2,13 @@
 
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import SurahRest from '../rest/Surah.rest';
+import { API_URL } from '../config';
+import { SurahResp } from '../models/Quran';
 
 export const getSurahAsync = createAsyncThunk(
   'surah/getSurah',
   async () => {
-    const surahObj = new SurahRest(process.env.EXPO_PUBLIC_API_URL);
+    const surahObj = new SurahRest(API_URL);
     const response = await surahObj.get();
     return response;
   }
@@ -15,9 +17,9 @@ export const getSurahAsync = createAsyncThunk(
 const surahSlice = createSlice({
   name: 'surah',
   initialState: {
-    data: [],
+    data: [] as SurahResp[],
     loading: false,
-    error: null,
+    error: null as string | null,
   },
   reducers: {
     addSurah: (state, action) => {
@@ -36,7 +38,7 @@ const surahSlice = createSlice({
       })
       .addCase(getSurahAsync.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message;
+        state.error = action.error.message ?? null;
       });
   },
 });

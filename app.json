@@ -29,9 +29,9 @@
       "foregroundImage": "./assets/images/adaptive-icon.png",
       "backgroundColor": "#00A884"
     },
-    "package": "com.gust0.ulilalbab"
+    "package": "com.gust0.ulil_albab"
   },
   "ios": {
-    "bundleIdentifier": "com.gust0.ulilalbab"
+    "bundleIdentifier": "com.gust0.ulil-albab"
   }
 }

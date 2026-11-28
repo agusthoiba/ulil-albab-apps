@@ -499,6 +499,6 @@ const StyleObj = {
   bottomSheetBody:{
     padding: 0,
   }
-}
+} as const;
 
 export default StyleObj;

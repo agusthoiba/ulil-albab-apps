@@ -31,7 +31,10 @@ export type Ayah = {
     ayahText:string,
     indoText:string,
     ReadText:string,
-    juzId:Juz,
+    juzId: {
+        Int64: number;
+        Valid: boolean;
+    },
     verseID:number
 }
 

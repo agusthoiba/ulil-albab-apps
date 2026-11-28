@@ -1,5 +1,25 @@
 import { LastRead, SurahResp } from "../models/Quran";
 
+/**
+ * Normalise a list response into an array. Backends often wrap arrays in an
+ * envelope like `{ data: [...] }`; calling `.filter`/`.find` on that object
+ * would otherwise throw `x.filter is not a function`.
+ */
+function asArray(value: unknown): any[] {
+  if (Array.isArray(value)) {
+    return value;
+  }
+  if (value && typeof value === 'object') {
+    const obj = value as Record<string, unknown>;
+    for (const key of ['data', 'Data', 'result', 'items', 'payload']) {
+      if (Array.isArray(obj[key])) {
+        return obj[key] as any[];
+      }
+    }
+  }
+  return [];
+}
+
 class Surah {
   private readonly baseUrl: string;
 
@@ -14,7 +34,7 @@ class Surah {
         throw new Error(`Response status: ${response.status}`);
       }
 
-      return response.json()
+      return asArray(await response.json());
     } catch (error) {
       throw new Error(`error: ${error}`);
     }
@@ -24,7 +44,7 @@ class Surah {
     try {
       const response = await fetch(`${this.baseUrl}/quran/surah`);
       const data = await response.json();
-      return data;
+      return asArray(data);
     } catch (error) {
       console.error('Error fetching surahs:', error);
       return [];
@@ -35,7 +55,7 @@ class Surah {
     try {
       const response = await fetch(`${this.baseUrl}/quran/ayat`);
       const data = await response.json();
-      return data;
+      return asArray(data);
     } catch (error) {
       console.error('Error fetching ayahs:', error);
       return [];
@@ -46,7 +66,7 @@ class Surah {
     try {
       const response = await fetch(`${this.baseUrl}/quran/ayat/${surahId}`);
       const data = await response.json();
-      return data;
+      return asArray(data);
     } catch (error) {
       console.error('Error fetching surahs:', error);
       return [];
@@ -62,7 +82,7 @@ class Surah {
         },
       });
       if (!response.ok) {
-        console.error(response.body);
+        console.error(await response.text());
         throw new Error(`Response status: ${response.status}`);
       }
 

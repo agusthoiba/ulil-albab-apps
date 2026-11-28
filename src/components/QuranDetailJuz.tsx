@@ -3,7 +3,8 @@ import { Text, View, Platform, SafeAreaView } from 'react-native';
 import { useSelector } from 'react-redux';
 import { FlashList } from "@shopify/flash-list";
 
-import { SurahResp, Juz } from '../models/Quran';
+import { SurahResp, Juz, Ayah } from '../models/Quran';
+import { RootState } from '../reducer/store';
 import Styles from '../Style';
 
 const Bismi = () => {
@@ -15,7 +16,7 @@ const Bismi = () => {
 }
 
 type SurahInfoProps = {
-  surah: SurahResp
+  surah?: SurahResp
 }
 
 type DetailJuzProps = {
@@ -23,6 +24,7 @@ type DetailJuzProps = {
 }
 
 const SurahInfoDetailnBismi = ({ surah }: SurahInfoProps) => {
+  if (!surah) return null;
   return (
     <View>
       <View style={Styles.surahInfoDetail}>
@@ -36,13 +38,13 @@ const SurahInfoDetailnBismi = ({ surah }: SurahInfoProps) => {
 }
 
 const QuranDetailJuz = ({ juz }: DetailJuzProps) => {
-  const ayahs = useSelector((state) => state.ayahAll.data);
-  const error = useSelector((state) => state.ayahAll.error);
+  const ayahs = useSelector((state: RootState) => state.ayahAll.data);
+  const error = useSelector((state: RootState) => state.ayahAll.error);
  
-  const surahs = useSelector((state) => state.surah.data);
-  const errorSurah = useSelector((state) => state.surah.error);
+  const surahs = useSelector((state: RootState) => state.surah.data);
+  const errorSurah = useSelector((state: RootState) => state.surah.error);
 
-  const items = ayahs.filter((a) => {
+  const items = (ayahs ?? []).filter((a: Ayah) => {
     return a.juzId.Int64 == juz.id
   });
 
@@ -50,9 +52,9 @@ const QuranDetailJuz = ({ juz }: DetailJuzProps) => {
     return <View><Text>An error occured load surah and ayah</Text></View>
   }
 
-  const keyExtractor = item => String(item.id)
+  const keyExtractor = (item: Ayah) => String(item.id)
 
-  const renderItem =  ({ item, index }) =>
+  const renderItem = ({ item, index }: { item: Ayah; index: number }) =>
     <View>
       <View>
         {  item.verseID == 1 ? <SurahInfoDetailnBismi surah={handleFindSurah(item)} /> : null  }
@@ -68,8 +70,8 @@ const QuranDetailJuz = ({ juz }: DetailJuzProps) => {
 
     </View>
 
-  const handleFindSurah = (item) => {
-    return surahs.find((sur) => sur.number == item.suraId);
+  const handleFindSurah = (item: Ayah) => {
+    return (surahs ?? []).find((sur: SurahResp) => sur.number == item.suraId);
   }
   return (
     <SafeAreaView style={Styles.content}>

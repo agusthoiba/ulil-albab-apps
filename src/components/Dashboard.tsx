@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import {Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, Alert} from 'react-native';
+import {Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, Alert, ImageStyle} from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { logger } from "react-native-logs";
 
@@ -7,7 +7,7 @@ import { getSurahAsync } from '../reducer/surahSlice';
 import { getAllAyahAsync } from '../reducer/ayahAllSlice';
 import Styles from '../Style';
 import { DashboardScreenProps } from '../navigation/type';
-import { RootState } from '../reducer/store';
+import { RootState, AppDispatch } from '../reducer/store';
 
 const log = logger.createLogger();
 
@@ -15,13 +15,13 @@ type Feature = {
   id: number;
   title: string;
   icon: string;
-  route?: string; // Optional route for navigation
+  route?: 'QuranList' | 'Settings'; // Optional route for navigation
 };
 
 const features: Feature[] = [
   { id: 1, title: 'Al-Quran', icon: '📖', route: 'QuranList' },
   //{ id: 2, title: 'Bookmark', icon: '📑'},
-  { id: 2, title: 'Terakhir Baca', icon: '📑', route: 'LastRead' },
+  { id: 2, title: 'Terakhir Baca', icon: '📑' },
   { id: 3, title: 'Azbabun Nuzul', icon: '📗' },
   //{ id: 2, title: 'Tafsir', icon: '🤲', route: 'QuranList' },
   { id: 4, title: 'Pengaturan', icon: '⚙️', route: 'Settings' }
@@ -32,7 +32,7 @@ const SyncSurahData = () => {
   const loading = useSelector((state: RootState) => state.surah.loading);
   const error = useSelector((state: RootState) => state.surah.error);
   
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   useEffect(() => {
       // if have been not persist use dispatch
       if (items.length === 0) {
@@ -55,7 +55,7 @@ const SyncAyahData = () => {
   const loading = useSelector((state: RootState) => state.ayahAll.loading);
   const error = useSelector((state: RootState) => state.ayahAll.error);
   
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   useEffect(() => {
       // if have been not persist use dispatch
       if (items.length === 0) {
@@ -84,7 +84,7 @@ const Dashboard = ({route, navigation}: DashboardScreenProps) => {
         <View style={Styles.homeHeader}>
             <Image 
               source={require('../../assets/images/logo_ulil_albab-photoroom-80.png')}
-              style={Styles.logo} 
+              style={Styles.logo as ImageStyle} 
             />
             <Text style={Styles.headerTitle}>Ulil Albab</Text>
         </View>

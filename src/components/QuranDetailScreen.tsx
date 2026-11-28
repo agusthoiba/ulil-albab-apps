@@ -13,7 +13,7 @@ interface SurahScreenProps {
 }
 
 export const SurahScreen: React.FC<SurahScreenProps> = ({ surah, ayahs, scrollToVerseId = 1 }) => {
-  const ayahsFiltering: Ayah[] = ayahs.filter((a) => {
+  const ayahsFiltering: Ayah[] = (ayahs ?? []).filter((a) => {
     return a.suraId == surah.number
   });
 

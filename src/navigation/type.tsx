@@ -67,4 +67,4 @@ export type QuranListJuzTabProps =  CompositeScreenProps<
 
 export type QuranDetailSurahScreenProps = NativeStackScreenProps<RootStackParamList, "QuranDetail">;
 
-export type QuranDetailJuzScreenProps = NativeStackScreenProps<RootStackParamList, "QuranDetail">;
+export type QuranDetailJuzScreenProps = NativeStackScreenProps<RootStackParamList, "QuranDetailJuz">;

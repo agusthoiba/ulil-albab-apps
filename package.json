@@ -1,9 +1,9 @@
 {
   "name": "ulil-albab-apps",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "main": "app.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "npx expo prebuild",
@@ -14,7 +14,8 @@
     "web": "expo start --web",
     "dev": "APP_VARIANT=development npx expo start",
     "eas:build-apk": "eas build --platform android --profile preview",
-    "eas:build-aab": "eas build --platform android"
+    "eas:build-aab": "eas build --platform android",
+    "expo:doctor": "npx expo-doctor"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
@@ -35,8 +36,8 @@
     "@shopify/flash-list": "2.0.2",
     "@types/react": "~19.1.10",
     "axios": "^1.7.8",
-    "expo": "~54.0.37",
-    "expo-asset": "~12.0.13",
+    "expo": "~54.0.38",
+    "expo-asset": "~12.0.14",
     "expo-build-properties": "~1.0.10",
     "expo-constants": "~18.0.14",
     "expo-dev-client": "~6.0.21",
