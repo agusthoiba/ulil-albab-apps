@@ -2,6 +2,7 @@ import '../gesture-handler';
 
 import { useEffect, useState } from 'react';
 import * as SplashScreen from 'expo-splash-screen';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Provider } from 'react-redux'
 import { useFonts } from 'expo-font';
@@ -57,10 +58,12 @@ export default function App() {
   }*/
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <Provider store={store}>
-        <Navigation />
-      </Provider>
-    </GestureHandlerRootView>
+    <SafeAreaProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <Provider store={store}>
+          <Navigation />
+        </Provider>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
   );
 }

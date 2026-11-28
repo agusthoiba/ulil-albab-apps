@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, View, Platform, SafeAreaView } from 'react-native';
+import { Text, View, Platform } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 import { FlashList } from "@shopify/flash-list";
 
@@ -74,7 +75,7 @@ const QuranDetailJuz = ({ juz }: DetailJuzProps) => {
     return (surahs ?? []).find((sur: SurahResp) => sur.number == item.suraId);
   }
   return (
-    <SafeAreaView style={Styles.content}>
+    <SafeAreaView style={Styles.content} edges={['bottom']}>
       <FlashList
         data={items}
         renderItem={renderItem}

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Text, View, SafeAreaView, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { FlatList, TouchableOpacity } from 'react-native-gesture-handler';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -95,7 +96,7 @@ const QuranDetailSurah = ({ surah, ayahs, scrollToVerseId = 1 }: { surah: SurahR
   const keyExtractor = useCallback((item: Ayah) => String(item.id), []);
 
   return (
-    <SafeAreaView style={Styles.content}>
+    <SafeAreaView style={Styles.content} edges={['bottom']}>
       <FlatList
         ref={flatListRef}
         data={ayahs}

@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
 import { Text, View, Image, FlatList, TouchableOpacity} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { QuranListJuzTabProps } from '../navigation/type';
 import Styles from '../Style';
 import { DATA_JUZ } from '../data/Quran';
@@ -7,7 +8,7 @@ import { DATA_JUZ } from '../data/Quran';
 const QuranListJuz = ({route, navigation}:QuranListJuzTabProps) => {
   return (
     
-      <View style={Styles.container}>
+      <SafeAreaView style={Styles.container} edges={['bottom']}>
 
         <View>
         <FlatList
@@ -39,7 +40,7 @@ const QuranListJuz = ({route, navigation}:QuranListJuzTabProps) => {
           keyExtractor={item => String(item.id)}
       />
         </View>
-      </View> 
+      </SafeAreaView> 
     )
 }
 

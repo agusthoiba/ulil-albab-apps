@@ -1,7 +1,7 @@
 {
   "name": "Ulil Albab",
   "slug": "ulil-albab",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "icon": "./assets/images/icon.png",
   "splash": {
     "image": "./assets/images/splash.png",
@@ -25,6 +25,7 @@
     }
   },
   "android": {
+    "edgeToEdgeEnabled": true,
     "adaptiveIcon": {
       "foregroundImage": "./assets/images/adaptive-icon.png",
       "backgroundColor": "#00A884"

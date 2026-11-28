@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import {Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, Alert, ImageStyle} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 import { logger } from "react-native-logs";
 
@@ -75,16 +76,18 @@ const SyncAyahData = () => {
 }
 
 const Dashboard = ({route, navigation}: DashboardScreenProps) => {
+  const insets = useSafeAreaInsets();
+
   return (
     <View style={Styles.container}>
       <SyncSurahData />
       <SyncAyahData />
 
       <ScrollView contentContainerStyle={Styles.dashboardContainer}>
-        <View style={Styles.homeHeader}>
+        <View style={[Styles.homeHeader, { paddingTop: insets.top }]}>
             <Image 
               source={require('../../assets/images/logo_ulil_albab-photoroom-80.png')}
-              style={Styles.logo as ImageStyle} 
+              style={[Styles.logo as ImageStyle, { marginTop: 24 }]} 
             />
             <Text style={Styles.headerTitle}>Ulil Albab</Text>
         </View>

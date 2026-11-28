@@ -1,9 +1,10 @@
 import React from 'react';
 import {
   Text, View,
-  SafeAreaView, TouchableOpacity,
+  TouchableOpacity,
   FlatList
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 
 import Styles from '../Style';
@@ -43,7 +44,7 @@ const QuranListSurah = ({navigation}: QuranListSurahTabProps) => {
     </TouchableOpacity>
  
   return (
-      <SafeAreaView style={Styles.container}>
+      <SafeAreaView style={Styles.container} edges={['bottom']}>
 
         {/* Search Input */}
         {/*<View style={Styles.searchContainer}>
